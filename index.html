@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Великих</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <header>
+  <h1 id="site-title">100 Великих Тайн</h1>
+  <select id="book-select">
+    <option value="0">Тайны</option>
+    <option value="1">Легенды</option>
+    <option value="2">Катастрофы</option>
+  </select>
+    <button id="random-btn" class="mystery-btn">🜁</button>
+</button>
+
+
+
+  <!-- Легенда цветов серий / групп -->
+  <div id="legend-bar">
+    <span class="legend-item">
+      <span class="legend-dot legend-dot-cosmos"></span>Космос
+    </span>
+    <span class="legend-item">
+      <span class="legend-dot legend-dot-nature"></span>Природа / Человек
+    </span>
+    <span class="legend-item">
+      <span class="legend-dot legend-dot-history"></span>История / Артефакты
+    </span>
+    <span class="legend-item">
+      <span class="legend-dot legend-dot-other"></span>Прочее
+    </span>
+  </div>
+  <div id="filter-bar">
+  <button data-filter="all" class="filter-btn active">Все</button>
+  <button data-filter="cosmos" class="filter-btn">Космос</button>
+  <button data-filter="nature" class="filter-btn">Природа</button>
+  <button data-filter="history" class="filter-btn">История</button>
+  <button data-filter="other" class="filter-btn">Прочее</button>
+</div>
+
+</header>
+
+
+  <canvas id="scene"></canvas>
+
+  <!-- Модальное окно -->
+  <div id="modal" class="hidden">
+  <div id="modal-content">
+    <h2 id="m-title"></h2>
+    <div id="m-meta"></div>
+
+    <p id="m-text"></p>
+    <button id="read-more">Читать полностью</button>
+    <button id="modal-close">Закрыть</button>
+  </div>
+</div>
+
+  <!-- Reader: окно для полной истории -->
+<div id="reader" class="hidden">
+  <div id="reader-content">
+    <div class="reader-topbar">
+      <button id="reader-close" title="Закрыть">✕</button>
+      <div class="reader-progress">
+        <span id="reader-pos">1</span>/<span id="reader-total">100</span>
+      </div>
+      <div class="reader-nav">
+        <button id="reader-prev" title="Предыдущая">←</button>
+        <button id="reader-next" title="Следующая">→</button>
+      </div>
+    </div>
+    <h2 id="r-title"></h2>
+    <div id="r-meta"></div>
+    <article id="r-body"></article>
+  </div>
+</div>
+<div id="hover-card" class="hidden">
+  <img id="hover-card-img">
+  <div id="hover-card-row">
+  <span id="hover-card-dot"></span>
+  <span id="hover-card-title"></span>
+</div>
+ <!-- это название тайны -->
+</div>
+
+<div id="alchemy-screen">
+  <button id="alchemy-close">✕</button>
+  <h2 id="alchemy-title"></h2>
+  <div id="alchemy-body"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
